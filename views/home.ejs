@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head.ejs") %>
+</head>
+<body class="text-center">
+    
+    <h1 class="bg-primary text-white p-4">Famous Quotes</h1>
+
+
+    <form id="searchByKeywordForm" action="/searchByKeyword" method="GET">
+      <label>Keyword: <input type="text" name="keyword"></label>
+      <button class="btn btn-outline-success"> Search By Keyword </button>
+    </form>
+
+    <br><hr><br>
+
+    <form action="/searchByAuthor" method="GET">
+      <label for="Author">Author: 
+        <select name="authorId">
+          <% for (row of rows) { %>
+          <option value="<%=row.authorId%>"><%=row.firstName%> <%=row.lastName%></option>
+          <% } %>
+        </select>
+      </label>
+      <button class="btn btn-outline-success"> Search By Author </button>
+    </form>
+
+    <br><hr><br>
+
+    <form action="/searchByCategory" method="GET">
+      <label for="Categories">Category:
+        <select name="quoteCategories">
+          <% for (category of categories) { %>
+            <option value="<%=category.category%>"><%=category.category%></option>
+          <% } %>
+        </select>
+      </label>
+      <button class="btn btn-outline-success"> Search By Category </button>
+    </form>
+
+    <br><hr><br>
+
+    <form action="/searchByLikes" method="GET">
+      Please select a range between: <%=range.minLikes%> and <%=range.maxLikes%> <br>
+      <label for="minimum">Minimum:
+        <input type="number" name="minimum" min="<%=range.minLikes%>" max="<%=range.minLikes *3 %>">
+      </label>
+      <label for="maximum">Maximum:
+        <input type="number" name="maximum" min="<%=range.maxLikes /2 %>" max="<%=range.maxLikes%>">
+      </label>
+      <button class="btn btn-outline-success"> Search By Likes </button>
+    </form>
+
+    <footer>
+      <%- include("partials/footer.ejs") %>
+    </footer>
+
+    <script src="/js/home.js"></script>
+
+</body>
+</html>
